@@ -1,0 +1,133 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage[dvipsnames]{xcolor}
+\input{glyphtounicode}
+\linespread{1.0}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.6in}
+\addtolength{\textheight}{1.45in}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}{
+  \vspace{-2pt}\color{BrickRed}\scshape\large\bfseries
+}{}{0em}{}[\color{BrickRed}\titlerule \vspace{-3pt}]
+\pdfgentounicode=1
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-1pt}}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \small #2 \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{-4pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    \small #1 & \small #2 \\
+  \end{tabular*}\vspace{-4pt}
+}
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in,label={}, itemsep=2pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*, itemsep=1pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-3pt}}
+\begin{document}
+\begin{center}
+{\Huge \scshape Afreen Ali} \\ \vspace{4pt}
+\small Backend \& AI Engineer $\vert$ B.Tech CSE '27 $\vert$ Bhopal, India \\ \vspace{3pt}
+\small
+\faPhone\ +91-7771063944 ~
+\faEnvelope\ \href{mailto:afreen.a1808@gmail.com}{afreen.a1808@gmail.com} ~
+\faLinkedin\ \href{https://www.linkedin.com/in/afreen1808}{linkedin.com/in/afreen1808} ~
+\faGithub\ \href{https://github.com/Fareen1808}{github.com/Fareen1808}
+\vspace{-4pt}
+\end{center}
+\section{Summary}
+\resumeItemListStart
+\resumeItem{Final-year B.Tech CSE student (Class of 2027, CGPA 8.4/10) targeting \textbf{Software Development / Backend / AI Engineer} roles; built 3 end-to-end applications using \textbf{Java 17}, \textbf{Spring Boot}, \textbf{Node.js}, \textbf{React} and \textbf{MySQL/PostgreSQL}, covering \textbf{REST APIs}, \textbf{JWT} authentication, \textbf{role-based access}, \textbf{multithreaded} job processing and \textbf{LLM}-assisted workflows.}
+\resumeItemListEnd
+\vspace{-3pt}
+\section{Education}
+\resumeSubHeadingListStart
+\resumeSubheading
+{University Institute of Technology, RGPV --- Bhopal, India}{2023 -- 2027}
+{B.Tech in Computer Science and Engineering}{CGPA: 8.4/10}
+\resumeSubheading
+{Mata Gujri Girls Public School, Indore (CBSE)}{2021 -- 2023}
+{Class XII --- 87.4\% \hspace{6pt}$\vert$\hspace{6pt} Class X --- 92.5\%}{}
+\resumeSubHeadingListEnd
+\vspace{-3pt}
+\section{Projects}
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\textbf{LabFlow AI --- Laboratory Inventory \& Procurement ERP Module} }
+{\href{https://github.com/Fareen1808/labflow-AI}{\faGithub}}
+\resumeItemListStart
+\resumeItem{Built a full-stack ERP module with \textbf{React}, \textbf{Node.js/Express} and \textbf{PostgreSQL} (\textbf{7-table} relational schema, \textbf{17 REST endpoints}) covering batch-level inventory, expiry tracking, purchase requests and manager approvals.}
+\resumeItem{Implemented a rule-based \textbf{reorder engine} (stock below minimum $\rightarrow$ order up to target level) and \textbf{FEFO} stock consumption; approve, receive and consume flows run in \textbf{ACID transactions} with row locks (\texttt{SELECT ... FOR UPDATE}) so stock, movement history and \textbf{audit log} entries commit atomically.}
+\resumeItem{Secured the app with \textbf{JWT}, \textbf{bcrypt} and \textbf{role-based access control} (employee/manager/admin), enforcing that users cannot approve their own requests; added an AI assistant (\textbf{Groq LLM}) that converts text like ``20 litres of ethanol by Monday'' into a validated, editable purchase-request draft, with a deterministic regex fallback.}
+\resumeItemListEnd
+\vspace{-4pt}
+\resumeProjectHeading
+{\textbf{JobQ --- Distributed Job Queue \& Monitoring Dashboard} }
+{\href{https://github.com/Fareen1808/job-queue-dashboard}{\faGithub} \hspace{6pt}
+\href{https://job-queue-dashboard-chi.vercel.app/}{\faExternalLink*}}
+\resumeItemListStart
+\resumeItem{Built a producer--consumer job queue service exposing \textbf{12+ REST endpoints}, processing \textbf{1{,}000+ queued jobs} across a configurable pool of \textbf{10 worker threads} with thread-safe state managed via \texttt{ConcurrentHashMap} and \texttt{ReentrantLock}.}
+\resumeItem{Reduced permanently lost jobs to \textbf{0} via \textbf{idempotent processing}, \textbf{3-attempt exponential backoff}, a \textbf{Dead Letter Queue}, and heartbeat-based \textbf{worker crash recovery} (stalled jobs reclaimed within \textbf{30s}).}
+\resumeItem{Cut average job turnaround by \textbf{$\sim$60\%} (\textbf{$\sim$500ms $\rightarrow$ $\sim$200ms}) with \texttt{@Async}/\texttt{CompletableFuture} and batched status writes; built a \textbf{React} monitoring dashboard.}
+\resumeItemListEnd
+\vspace{-4pt}
+\resumeProjectHeading
+{\textbf{Knotify --- Full-Stack E-Commerce Platform} }
+{\href{https://github.com/Fareen1808/crochet-knotify}{\faGithub} \hspace{6pt}
+\href{https://crochet-knotify.vercel.app}{\faExternalLink*}}
+\resumeItemListStart
+\resumeItem{Shipped a full-stack e-commerce application with \textbf{50+ SKUs} across \textbf{5 categories}, search, filtering, sorting and pagination.}
+\resumeItem{Secured \textbf{20+ REST endpoints} with stateless \textbf{JWT} authentication, \textbf{BCrypt} hashing and \textbf{role-based access control} (USER/ADMIN) via Spring Security.}
+\resumeItem{Modelled a normalised \textbf{7-table MySQL schema} using \textbf{Spring Data JPA}; reduced product-listing response time by \textbf{$\sim$70\%} (\textbf{$\sim$800ms $\rightarrow$ $\sim$240ms}) via indexing, pagination and fetch joins (no N+1 queries).}
+\resumeItem{Integrated \textbf{Razorpay} with signature verification and a transactional order lifecycle, preventing double-charge and oversell via \texttt{@Transactional} stock decrements; built an \textbf{Admin Dashboard}.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-4pt}
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0in,label={}, itemsep=1pt]
+\item{
+\textbf{Languages:} Java, Python, C++, JavaScript, SQL, HTML5, CSS3 \\
+\textbf{Backend:} Spring Boot, Spring Data JPA, Hibernate, Spring Security, Node.js, Express, REST APIs, JWT, Multithreading \& Concurrency \\
+\textbf{Databases:} MySQL, PostgreSQL, Schema Design, Normalisation, Indexing, Transactions, Query Optimisation, Redis (caching) \\
+\textbf{Frontend \& Tools:} React, Git, GitHub, Postman, VS Code, Vercel \\
+\textbf{CS Fundamentals:} Data Structures \& Algorithms, OOP, DBMS, Operating Systems, Computer Networks, System Design
+}
+\end{itemize}
+\vspace{-4pt}
+\section{Achievements \& Certifications}
+\resumeItemListStart
+\resumeItem{Solved \textbf{300+ DSA problems} on LeetCode/GeeksforGeeks (C++/Java): arrays, graphs, trees, DP.}
+\resumeItem{\textbf{Complete Beginner to Advanced [GeeksforGeeks]} Certification : Java Backend.}
+\resumeItemListEnd
+\vspace{-4pt}
+\section{Positions of Responsibility}
+\resumeItemListStart
+\resumeItem{\textbf{Head Coordinator}, \emph{Pravaah} Cultural Fest --- led \textbf{15+ volunteers} for an event attended by \textbf{500+ students}.}
+\resumeItem{\textbf{Anchoring Team Lead}, College Orientation --- led a \textbf{6-member} team; anchored for \textbf{300+} students.}
+\resumeItemListEnd
+\end{document}
